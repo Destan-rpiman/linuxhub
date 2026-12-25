@@ -1,0 +1,470 @@
+/* LinuxHub — Textual stylesheet
+   Palette variables ($lh-*) come from theme.py. */
+
+Screen {
+    background: $lh-bg;
+    color: $lh-text;
+}
+
+/* ------------------------------------------------------------------ top bar */
+
+#topbar {
+    height: 3;
+    padding: 0 2;
+    background: $lh-bg;
+    border-bottom: solid $lh-border-soft;
+    align: left middle;
+}
+
+#brand {
+    width: auto;
+    height: 1;
+    content-align: left middle;
+}
+
+#env {
+    width: 1fr;
+    height: 1;
+    content-align: right middle;
+    text-align: right;
+}
+
+/* --------------------------------------------------------------------- tabs */
+
+TabbedContent#tabs {
+    height: 1fr;
+}
+
+TabbedContent#tabs > Tabs {
+    background: $lh-bg;
+    height: 2;
+    padding: 0 1;
+}
+
+Tab {
+    color: $lh-muted;
+    text-style: bold;
+    padding: 0 2;
+    height: 1;
+}
+
+Tab:hover {
+    color: $lh-text;
+}
+
+Tab.-active {
+    color: $lh-accent;
+    text-style: bold;
+}
+
+Tabs .underline--bar {
+    background: $lh-border-soft;
+    color: $lh-border-soft;
+}
+
+Tabs .underline--active {
+    background: $lh-accent;
+    color: $lh-accent;
+}
+
+TabPane {
+    padding: 1 2 0 2;
+    height: 1fr;
+}
+
+/* ------------------------------------------------------------------ buttons */
+
+Button {
+    height: 3;
+    min-width: 12;
+    padding: 0 2;
+    border: none;
+    background: $lh-panel-hi;
+    color: $lh-text;
+    text-style: bold;
+}
+
+Button:hover {
+    background: #26385f;
+}
+
+Button:focus {
+    border: none;
+    text-style: bold underline;
+}
+
+Button.-primary {
+    background: $lh-accent;
+    color: #04121f;
+    border: none;
+}
+
+Button.-primary:hover {
+    background: $lh-accent-soft;
+}
+
+Button.-success {
+    background: $lh-green;
+    color: #042015;
+    border: none;
+}
+
+Button.-success:hover {
+    background: #6ee7b7;
+}
+
+Button.-error {
+    background: $lh-red;
+    color: #2a0808;
+    border: none;
+}
+
+Button.-error:hover {
+    background: #fca5a5;
+}
+
+Button.-default {
+    background: $lh-panel-hi;
+    color: $lh-text;
+    border: none;
+}
+
+Button:disabled {
+    background: $lh-surface;
+    color: $lh-dim;
+    text-style: bold;
+}
+
+/* -------------------------------------------------------------------- input */
+
+Input {
+    background: $lh-surface;
+    color: $lh-text;
+    border: tall $lh-border;
+    padding: 0 1;
+}
+
+Input:focus {
+    border: tall $lh-accent;
+    background: $lh-bg;
+}
+
+Input > .input--placeholder {
+    color: $lh-dim;
+}
+
+/* ------------------------------------------------------------------ chips */
+
+#chips {
+    height: auto;
+    margin-bottom: 0;
+}
+
+#category-chips {
+    height: auto;
+    margin-bottom: 1;
+}
+
+Chip {
+    width: auto;
+    height: 1;
+    padding: 0 1;
+    margin: 0 1 0 0;
+    background: $lh-surface;
+    color: $lh-muted;
+}
+
+Chip:hover {
+    background: $lh-panel;
+}
+
+Chip.on {
+    background: $lh-panel-hi;
+    color: $lh-text;
+}
+
+/* ------------------------------------------------------------------ tables */
+
+DataTable {
+    background: transparent;
+    color: $lh-text;
+    height: 1fr;
+}
+
+DataTable > .datatable--header {
+    background: $lh-panel;
+    color: $lh-muted;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: $lh-panel-hi;
+    color: $lh-text;
+    text-style: bold;
+}
+
+DataTable:focus > .datatable--cursor {
+    background: #22345a;
+    color: #ffffff;
+}
+
+DataTable > .datatable--hover {
+    background: $lh-panel;
+}
+
+DataTable > .datatable--even-row {
+    background: #0e172b;
+}
+
+DataTable > .datatable--odd-row {
+    background: transparent;
+}
+
+.empty-state {
+    width: 1fr;
+    height: 1fr;
+    content-align: center middle;
+    text-align: center;
+    padding: 1 2;
+}
+
+/* ------------------------------------------------------------------ search */
+
+#search-bar {
+    height: auto;
+    align: left middle;
+    margin-bottom: 1;
+}
+
+#search-input {
+    width: 1fr;
+}
+
+#search-button {
+    margin-left: 1;
+    min-width: 11;
+}
+
+#search-body {
+    height: 1fr;
+}
+
+#results-wrap {
+    width: 1fr;
+    height: 1fr;
+    background: $lh-surface;
+    border: round $lh-border-soft;
+}
+
+#search-side {
+    width: 46;
+    height: 1fr;
+    margin-left: 1;
+}
+
+#search-details,
+#installed-details {
+    height: 1fr;
+    background: $lh-panel;
+    border: round $lh-border;
+    padding: 1 2;
+    scrollbar-size-vertical: 1;
+}
+
+.details-body {
+    height: auto;
+    width: 1fr;
+}
+
+#search-actions {
+    height: auto;
+    margin-top: 1;
+}
+
+#search-actions Button {
+    width: 1fr;
+}
+
+#copy-link-button {
+    margin-left: 1;
+}
+
+#search-status,
+#installed-status,
+#updates-status {
+    height: 1;
+    padding: 0 1;
+    color: $lh-muted;
+}
+
+/* --------------------------------------------------------------- installed */
+
+#installed-bar,
+#updates-bar {
+    height: auto;
+    align: left middle;
+    margin-bottom: 1;
+}
+
+#installed-filter {
+    width: 1fr;
+}
+
+#installed-bar Button,
+#updates-bar Button {
+    margin-left: 1;
+}
+
+#installed-body {
+    height: 1fr;
+}
+
+#installed-wrap {
+    width: 1fr;
+    height: 1fr;
+    background: $lh-surface;
+    border: round $lh-border-soft;
+}
+
+#installed-side {
+    width: 46;
+    height: 1fr;
+    margin-left: 1;
+}
+
+/* ----------------------------------------------------------------- updates */
+
+#updates-summary {
+    width: 1fr;
+    height: 3;
+    content-align: left middle;
+}
+
+#updates-wrap {
+    height: 1fr;
+    background: $lh-surface;
+    border: round $lh-border-soft;
+}
+
+/* ----------------------------------------------------------------- dialogs */
+
+ModalScreen {
+    align: center middle;
+    background: #020617 74%;
+}
+
+.dialog {
+    width: 78;
+    height: auto;
+    max-height: 92%;
+    background: $lh-panel;
+    border: round $lh-accent;
+    padding: 1 2;
+}
+
+.dialog-title {
+    height: auto;
+    text-style: bold;
+    color: $lh-text;
+    margin-bottom: 1;
+}
+
+.dialog-body {
+    height: auto;
+}
+
+.dialog-note {
+    height: auto;
+    color: $lh-muted;
+    margin-top: 1;
+}
+
+.dialog-command {
+    height: auto;
+    background: $lh-bg;
+    color: $lh-accent-soft;
+    padding: 1 2;
+    margin-top: 1;
+    border-left: thick $lh-accent;
+}
+
+.dialog-buttons {
+    height: auto;
+    align: right middle;
+    margin-top: 1;
+}
+
+.dialog-buttons Button {
+    margin-left: 1;
+    min-width: 14;
+}
+
+.dialog-hint {
+    height: 1;
+    color: $lh-dim;
+    text-align: right;
+    margin-top: 1;
+}
+
+.dialog-error {
+    height: 1;
+    color: $lh-red;
+    margin-top: 1;
+}
+
+#password-dialog {
+    width: 72;
+    border: round $lh-violet;
+}
+
+#password-input {
+    margin-top: 1;
+}
+
+#op-dialog {
+    width: 104;
+    height: 84%;
+}
+
+#op-log {
+    height: 1fr;
+    background: $lh-bg;
+    border: round $lh-border-soft;
+    padding: 0 1;
+    margin: 1 0;
+}
+
+#op-footer {
+    height: auto;
+    align: left middle;
+}
+
+#op-spinner {
+    width: 4;
+    height: 1;
+}
+
+#op-status {
+    width: 1fr;
+    height: 3;
+    content-align: left middle;
+    margin-left: 1;
+}
+
+#op-close {
+    min-width: 12;
+}
+
+#help-dialog {
+    width: 96;
+    height: 86%;
+}
+
+#help-scroll {
+    height: 1fr;
+    scrollbar-size-vertical: 1;
+}
+
+#help-body {
+    height: auto;
+}

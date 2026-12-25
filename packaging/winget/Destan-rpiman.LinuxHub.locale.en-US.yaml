@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: Destan-rpiman.LinuxHub
+PackageVersion: 0.1.0
+PackageLocale: en-US
+Publisher: Destan-rpiman
+PublisherUrl: https://github.com/Destan-rpiman/linuxhub
+Author: Destan-rpiman
+PackageName: LinuxHub
+PackageUrl: https://github.com/Destan-rpiman/linuxhub
+License: MIT
+LicenseUrl: https://github.com/Destan-rpiman/linuxhub/blob/main/LICENSE
+ShortDescription: Terminal package-manager hub that searches and manages packages from every source on your system.
+Description: |-
+  LinuxHub is a Textual TUI that searches pacman, AUR, apt/dpkg, snap, dnf, zypper,
+  flatpak, Portage (emerge) and Windows Package Manager (winget) from one search box.
+  It shows source links, authors and descriptions, filters results into Games, Utilities,
+  WM's and Modelling categories, and runs install, remove and upgrade commands only after
+  showing the exact command and asking for confirmation. On Windows the same TUI works
+  with the built-in winget backend.
+Moniker: linuxhub
+Tags:
+  - package-manager
+  - tui
+  - textual
+  - pacman
+  - apt
+  - dnf
+  - snap
+  - flatpak
+  - winget
+  - emerge
+ReleaseNotesUrl: https://github.com/Destan-rpiman/linuxhub/releases/tag/v0.1.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

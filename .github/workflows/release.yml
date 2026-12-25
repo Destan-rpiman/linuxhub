@@ -1,0 +1,101 @@
+name: Tests and release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install textual pytest pytest-asyncio rich
+      - name: Run tests
+        run: python -m pytest -q
+
+  build-linux:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install textual pyinstaller rich
+      - name: Build Linux executable
+        run: |
+          pyinstaller --clean --noconfirm packaging/linuxhub.spec
+          cp dist/linuxhub dist/linuxhub-linux-x86_64
+          chmod +x dist/linuxhub-linux-x86_64
+          ./dist/linuxhub-linux-x86_64 --version
+          ./dist/linuxhub-linux-x86_64 --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linuxhub-linux-x86_64
+          path: dist/linuxhub-linux-x86_64
+          if-no-files-found: error
+
+  build-windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install textual pyinstaller rich
+      - name: Build Windows executable (winget portable target)
+        shell: pwsh
+        run: |
+          pyinstaller --clean --noconfirm packaging/linuxhub.spec
+          Copy-Item dist\linuxhub.exe dist\linuxhub-windows-x86_64.exe
+          .\dist\linuxhub-windows-x86_64.exe --version
+          .\dist\linuxhub-windows-x86_64.exe --check
+          $hash = (Get-FileHash dist\linuxhub-windows-x86_64.exe -Algorithm SHA256).Hash
+          $manifest = "packaging\winget\Destan-rpiman.LinuxHub.installer.yaml"
+          (Get-Content $manifest -Raw) -replace '0000000000000000000000000000000000000000000000000000000000000000', $hash | Set-Content $manifest
+          Write-Host "Windows exe SHA256: $hash"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linuxhub-windows-x86_64
+          path: |
+            dist/linuxhub-windows-x86_64.exe
+            packaging/winget/*.yaml
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: List release files
+        run: find artifacts -type f -maxdepth 3
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/linuxhub-linux-x86_64/linuxhub-linux-x86_64
+            artifacts/linuxhub-windows-x86_64/linuxhub-windows-x86_64.exe
+            artifacts/linuxhub-windows-x86_64/*.yaml
