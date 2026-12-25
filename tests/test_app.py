@@ -17,17 +17,23 @@ def _text(cell) -> str:
 async def wait_until(predicate, timeout: float = 8.0, interval: float = 0.05):
     loop = asyncio.get_running_loop()
     deadline = loop.time() + timeout
+    last_error = None
     while True:
-        value = predicate()
+        try:
+            value = predicate()
+        except Exception as exc:  # widgets may still be mounting
+            value = None
+            last_error = exc
         if value:
             return value
         if loop.time() > deadline:
-            raise AssertionError("condition was not met before timeout")
+            raise AssertionError(f"condition was not met before timeout ({last_error!r})")
         await asyncio.sleep(interval)
 
 
 async def type_query(pilot, app, query: str) -> None:
-    app.query_one("#search-input", Input).value = query
+    box = await wait_until(lambda: app.query_one("#search-input", Input))
+    box.value = query
     await pilot.pause()
 
 
@@ -48,6 +54,7 @@ async def test_demo_ui_has_categories_and_filters():
     app = LinuxHubApp(demo=True)
     async with app.run_test(size=(150, 46)) as pilot:
         await pilot.pause(0.2)
+        await wait_until(lambda: len(list(app.query("#category-chips Chip"))) == 6)
         chips = [chip.backend_id for chip in app.query("#category-chips Chip")]
         assert chips == ["cat:All", "cat:Games", "cat:Utilities", "cat:WM's", "cat:Modelling", "cat:Other"]
         # All four requested categories are present as chips.
@@ -126,15 +133,15 @@ async def test_installed_and_updatable_tabs_load_demo_data():
     app = LinuxHubApp(demo=True)
     async with app.run_test(size=(150, 46)) as pilot:
         await pilot.pause(0.2)
-        tabs = app.query_one("#tabs", TabbedContent)
+        tabs = await wait_until(lambda: app.query_one("#tabs", TabbedContent))
         tabs.active = "installed"
-        installed = app.query_one("#installed-table", DataTable)
+        installed = await wait_until(lambda: app.query_one("#installed-table", DataTable))
         await wait_until(lambda: installed.row_count > 0)
         assert app.query_one("#installed-status", Static).render() is not None
         assert installed.row_count >= 5
 
         tabs.active = "updates"
-        updates = app.query_one("#updates-table", DataTable)
+        updates = await wait_until(lambda: app.query_one("#updates-table", DataTable))
         await wait_until(lambda: updates.row_count > 0)
         assert updates.row_count >= 3
 
