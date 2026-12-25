@@ -1,6 +1,6 @@
 """Package categories used by the TUI to browse and filter results.
 
-The four user-facing categories are :data:`CATEGORIES`.  Classification is a
+The user-facing categories are :data:`CATEGORIES`.  Classification is a
 transparent keyword heuristic over the package name and description - package
 managers do not agree on a category scheme, and many of them (AUR, snap, dnf
 search) do not expose one at all.  Unmatched packages go to :data:`OTHER`.
@@ -11,7 +11,15 @@ from __future__ import annotations
 import re
 from typing import Iterable
 
-CATEGORIES: tuple[str, ...] = ("Games", "Utilities", "WM's", "Modelling")
+CATEGORIES: tuple[str, ...] = (
+    "Browsers",
+    "Privacy",
+    "VPNs",
+    "Games",
+    "Utilities",
+    "WM's",
+    "Modelling",
+)
 OTHER = "Other"
 ALL = "All"
 FILTERS: tuple[str, ...] = (ALL, *CATEGORIES, OTHER)
@@ -19,6 +27,52 @@ FILTERS: tuple[str, ...] = (ALL, *CATEGORIES, OTHER)
 # Multi-word phrases are matched as substrings; single words use word boundaries
 # so "wm" does not match "swm" and "game" does not match "gamepad" twice.
 _KEYWORDS: dict[str, tuple[str, ...]] = {
+    "Browsers": (
+        "browser", "web browser", "web-browser", "internet browser", "www browser",
+        "firefox", "firefox-esr", "firefox-i18n", "librewolf", "waterfox", "floorp",
+        "zen browser", "zen-browser", "mullvad browser", "mullvad-browser",
+        "tor browser", "tor-browser", "chromium", "chromium-browser", "chrome",
+        "google-chrome", "ungoogled-chromium", "brave", "brave-browser", "brave-bin",
+        "vivaldi", "opera", "opera-beta", "microsoft-edge", "ms-edge", "falkon",
+        "qutebrowser", "epiphany", "gnome-web", "midori", "netsurf", "lynx", "w3m",
+        "elinks", "dillo", "otter-browser", "angelfish", "badwolf", "nyxt", "luakit",
+        "browserpass", "webengine", "browser extension", "browser-addon",
+    ),
+    "Privacy": (
+        "privacy", "private", "anonymous", "anonymity", "anonymize", "anonymizer",
+        "tor", "torsocks", "torbrowser", "onion", "onionshare", "i2p", "i2pd",
+        "keepass", "keepassxc", "keepassx", "bitwarden", "password manager",
+        "password store", "password-store", "pass", "gopass", "gnupg", "gpg",
+        "kleopatra", "seahorse", "kgpg", "veracrypt", "cryptomator", "gocryptfs",
+        "encfs", "cryfs", "tomb", "zulucrypt", "sirikali", "age", "rage", "sops",
+        "bleachbit", "mat2", "exiftool", "exif", "shred", "wipe", "secure erase",
+        "encryption", "encrypted", "full disk encryption", "luks", "adblock",
+        "ad-block", "ublock", "ublock-origin", "noscript", "no-script",
+        "anti-tracker", "tracker blocker", "anti-fingerprint", "fingerprint",
+        "spyware", "stalkerware", "hardened", "hardening", "privacy-focused",
+        "privacy focused", "privacy-respecting", "data broker", "signal-desktop",
+        "signal messenger", "briar", "cwtch", "ricochet", "openpgp", "authenticator",
+        "yubikey", "yubico", "clamav", "antivirus", "malware", "rootkit", "lynis",
+        "otp", "2fa", "metadata cleaner", "metadata removal", "keyring", "passwords",
+    ),
+    "VPNs": (
+        "vpn", "vpn client", "wireguard", "wireguard-tools", "wireguard-go",
+        "wg-quick", "boringtun", "openvpn", "openvpn3", "openvpn-auth-oauth2",
+        "tailscale", "tailscaled", "zerotier", "zerotier-one", "headscale",
+        "netbird", "netbird-ui", "nebula", "innernet", "firezone", "twingate",
+        "mullvad", "mullvad-vpn", "mullvad-daemon", "protonvpn", "proton-vpn",
+        "protonvpn-cli", "nordvpn", "expressvpn", "surfshark", "cyberghost",
+        "ipvanish", "private internet access", "windscribe", "hide.me", "privado",
+        "azirevpn", "ivpn", "ovpn", "openconnect", "networkmanager-openconnect",
+        "networkmanager-openvpn", "networkmanager-vpnc", "networkmanager-strongswan",
+        "networkmanager-l2tp", "strongswan", "libreswan", "openswan", "softether",
+        "softethervpn", "shadowsocks", "shadowsocks-rust", "shadowsocks-libev",
+        "v2ray", "v2raya", "xray", "xray-core", "sing-box", "clash", "clash-meta",
+        "mihomo", "hiddify", "hiddify-next", "nekoray", "nekobox", "outline-client",
+        "outline-vpn", "amnezia", "amneziavpn", "openfortivpn", "globalprotect",
+        "pan-gp", "gpclient", "ikev2", "ipsec", "l2tp", "pptp", "sstp", "sshuttle",
+        "tun2socks", "socks5", "vpn-gateway", "vpn-server", "tunnel",
+    ),
     "Games": (
         "game", "games", "gaming", "gamer", "steam", "steamplay", "lutris", "heroic",
         "bottles", "proton", "protonup", "wine", "winetricks", "gamescope", "mangohud",
@@ -38,27 +92,25 @@ _KEYWORDS: dict[str, tuple[str, ...]] = {
         "utility", "utilities", "tool", "tools", "terminal", "text editor", "editor",
         "file manager", "archive", "archiver", "compression", "compress", "unzip",
         "7zip", "p7zip", "system monitor", "monitor", "disk usage", "disk", "partition",
-        "backup", "sync", "downloader", "download manager", "browser", "web browser",
-        "email", "mail client", "chat", "messenger", "calculator", "screenshot",
-        "clipboard", "pdf", "image viewer", "media player", "video player",
-        "audio player", "music player", "music", "password manager", "password",
-        "grep", "file search", "vim", "neovim", "nvim", "emacs", "helix", "micro",
-        "htop", "btop", "fastfetch", "neofetch", "tmux", "screen", "zsh", "bash",
-        "fish", "git", "subversion", "curl", "wget", "jq", "yq", "fzf", "ripgrep",
-        "fd-find", "bat", "eza", "exa", "tree", "rsync", "rclone", "gparted", "parted",
-        "timeshift", "filezilla", "transmission", "qbittorrent", "deluge", "firefox",
-        "chromium", "brave", "thunderbird", "libreoffice", "onlyoffice", "obsidian",
-        "logseq", "keepassxc", "bitwarden", "vlc", "mpv", "spotify", "obs-studio",
-        "okular", "evince", "zathura", "flameshot", "spectacle", "grim", "slurp",
-        "wl-clipboard", "xclip", "package manager", "system info", "process viewer",
-        "task manager", "vpn", "wireguard", "torrent", "shell", "font manager",
-        "ssh", "sftp", "office suite", "note-taking", "notes", "productivity",
-        "benchmark", "benchmarks", "systemd", "system utility", "file sharing",
-        "remote desktop", "vnc", "screen recorder", "video editor", "photo manager",
-        "hex editor", "diff", "merge", "documentation", "calculator", "calendar",
+        "backup", "sync", "downloader", "download manager", "email", "mail client",
+        "chat", "messenger", "calculator", "screenshot", "clipboard", "pdf",
+        "image viewer", "media player", "video player", "audio player", "music player",
+        "music", "grep", "file search", "vim", "neovim", "nvim", "emacs", "helix",
+        "micro", "htop", "btop", "fastfetch", "neofetch", "tmux", "screen", "zsh",
+        "bash", "fish", "git", "subversion", "curl", "wget", "jq", "yq", "fzf",
+        "ripgrep", "fd-find", "bat", "eza", "exa", "tree", "rsync", "rclone",
+        "gparted", "parted", "timeshift", "filezilla", "transmission", "qbittorrent",
+        "deluge", "thunderbird", "libreoffice", "onlyoffice", "obsidian", "logseq",
+        "vlc", "mpv", "spotify", "obs-studio", "okular", "evince", "zathura",
+        "flameshot", "spectacle", "grim", "slurp", "wl-clipboard", "xclip",
+        "package manager", "system info", "process viewer", "task manager", "torrent",
+        "shell", "font manager", "ssh", "sftp", "office suite", "note-taking", "notes",
+        "productivity", "benchmark", "benchmarks", "systemd", "system utility",
+        "file sharing", "remote desktop", "vnc", "screen recorder", "video editor",
+        "photo manager", "hex editor", "diff", "merge", "documentation", "calendar",
         "converter", "rename", "cleaner", "trash", "bittorrent", "ftp", "http client",
         "network manager", "dns", "ping", "traceroute", "nmap", "wireshark", "tcpdump",
-        "openssh", "gpg", "pass", "age", "syncthing", "nextcloud", "dropbox",
+        "openssh", "syncthing", "nextcloud", "dropbox",
     ),
     "WM's": (
         "window manager", "window-manager", "wm", "compositor", "desktop environment",
@@ -105,7 +157,7 @@ _COMPILED: dict[str, tuple[re.Pattern[str], ...]] = {
 
 
 def category_names() -> tuple[str, ...]:
-    """Return the four user-facing categories."""
+    """Return the user-facing categories in display order."""
     return CATEGORIES
 
 

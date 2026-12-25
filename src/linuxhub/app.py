@@ -1309,7 +1309,7 @@ class LinuxHubApp(App[int]):
         head.append(f"  v{__version__}", style=P["dim"])
         parts.append(head)
         parts.append(Text("Search once, install from anywhere — pacman, AUR, apt/dpkg, snap, dnf, zypper, flatpak, emerge, winget.", style=P["muted"]))
-        parts.append(Text("Use the category chips under the source chips to filter results: Games, Utilities, WM's, Modelling (and Other).", style=P["muted"]))
+        parts.append(Text("Use the category chips under the source chips to filter results: " + ", ".join(CATEGORIES) + " (and Other).", style=P["muted"]))
         parts.append(Text(""))
 
         shortcuts = RichTable.grid(padding=(0, 2, 0, 0))

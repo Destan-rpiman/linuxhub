@@ -54,9 +54,9 @@ async def test_demo_ui_has_categories_and_filters():
     app = LinuxHubApp(demo=True)
     async with app.run_test(size=(150, 46)) as pilot:
         await pilot.pause(0.2)
-        await wait_until(lambda: len(list(app.query("#category-chips Chip"))) == 6)
+        await wait_until(lambda: len(list(app.query("#category-chips Chip"))) == 9)
         chips = [chip.backend_id for chip in app.query("#category-chips Chip")]
-        assert chips == ["cat:All", "cat:Games", "cat:Utilities", "cat:WM's", "cat:Modelling", "cat:Other"]
+        assert chips == ["cat:All", "cat:Browsers", "cat:Privacy", "cat:VPNs", "cat:Games", "cat:Utilities", "cat:WM's", "cat:Modelling", "cat:Other"]
         # All four requested categories are present as chips.
         for category in CATEGORIES:
             assert f"cat:{category}" in chips

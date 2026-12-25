@@ -88,7 +88,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"linuxhub {__version__}")
     parser.add_argument("--detect", action="store_true", help="show detected distribution and package managers, then exit")
     parser.add_argument("--search", metavar="QUERY", help="search all active package managers and print results (no TUI)")
-    parser.add_argument("--category", metavar="NAME", help="with --search: only show Games, Utilities, WM's or Modelling")
+    parser.add_argument("--category", metavar="NAME", help="with --search: only show packages in a category (Browsers, Privacy, VPNs, Games, Utilities, WM's, Modelling, Other)")
     parser.add_argument("--installed", action="store_true", help="list installed packages and exit")
     parser.add_argument("--upgradable", action="store_true", help="list available updates and exit")
     parser.add_argument("--demo", action="store_true", help="launch the TUI with a built-in demo catalog (no system changes)")

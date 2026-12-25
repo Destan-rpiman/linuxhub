@@ -1,7 +1,7 @@
 """Built-in demo catalog used by ``linuxhub --demo`` and by the test-suite.
 
 Every supported source gets a read-only demo backend (``is_demo = True``) with
-a handful of realistic packages spread over the four categories.  Nothing here
+a handful of realistic packages spread over every category.  Nothing here
 touches the system package managers.
 """
 
@@ -23,6 +23,9 @@ _CATALOG: dict[str, dict] = {
             ("neovim", "0.10.2-1", "Hyperextensible Vim-based text editor", "Neovim contributors", "https://neovim.io", True),
             ("i3-wm", "4.23-1", "Improved tiling window manager for X11", "Michael Stapelberg", "https://i3wm.org", True),
             ("blender", "4.3.2-1", "3D creation suite for modelling, animation and rendering", "Blender Foundation", "https://www.blender.org", True),
+            ("librewolf", "1.0.0-1", "Privacy-focused web browser based on Firefox", "LibreWolf", "https://librewolf.net", False),
+            ("keepassxc", "2.7.9-1", "Cross-platform community-driven password manager", "KeePassXC Team", "https://keepassxc.org", False),
+            ("mullvad-vpn", "2024.7-1", "VPN service based on WireGuard", "Mullvad", "https://mullvad.net", False),
         ],
         "updates": [("steam", "1.0.0.80-1", "1.0.0.81-2"), ("htop", "3.2.2-1", "3.3.0-1"), ("neovim", "0.10.1-1", "0.10.2-1")],
     },
@@ -49,6 +52,9 @@ _CATALOG: dict[str, dict] = {
             ("freecad", "0.21.2+dfsg1-1", "Parametric 3D CAD modeler", "Debian Science Team", "https://www.freecad.org", False),
             ("supertuxkart", "1.4+dfsg-1", "3D kart racing game", "Debian Games Team", "https://supertuxkart.net", False),
             ("sway", "1.9-1", "i3-compatible Wayland compositor and window manager", "Debian Sway Team", "https://swaywm.org", False),
+            ("torbrowser-launcher", "0.3.7-1", "Tor Browser launcher for anonymous browsing", "Debian Privacy Tools", "https://www.torproject.org", False),
+            ("keepassxc", "2.7.9-1", "Cross-platform community-driven password manager", "KeePassXC Team", "https://keepassxc.org", False),
+            ("networkmanager-openvpn", "1.12.0-1", "NetworkManager VPN plugin for OpenVPN", "Ubuntu Developers", "https://wiki.gnome.org/Projects/NetworkManager", False),
         ],
         "updates": [("firefox", "132.0+build1-0ubuntu1", "133.0+build1-0ubuntu1")],
     },
@@ -109,6 +115,9 @@ _CATALOG: dict[str, dict] = {
             ("Mozilla.Firefox", "133.0", "Mozilla Firefox web browser", "Mozilla", "https://www.mozilla.org/firefox", False),
             ("Git.Git", "2.47.1", "Distributed version control system", "Git for Windows", "https://git-scm.com", False),
             ("OpenSCAD.OpenSCAD", "2021.01", "Script-based 3D CAD modelling application", "OpenSCAD", "https://openscad.org", False),
+            ("Brave.Brave", "1.73.91", "Web browser with built-in privacy protections", "Brave Software", "https://brave.com", False),
+            ("KeePassXCTeam.KeePassXC", "2.7.9", "Cross-platform community-driven password manager", "KeePassXC Team", "https://keepassxc.org", False),
+            ("Mullvad.MullvadVPN", "2024.7", "VPN service based on WireGuard", "Mullvad", "https://mullvad.net", False),
         ],
         "updates": [("Neovim.Neovim", "0.10.1", "0.10.2")],
     },

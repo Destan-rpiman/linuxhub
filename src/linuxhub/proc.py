@@ -71,6 +71,7 @@ async def run(
             stderr=asyncio.subprocess.PIPE,
             env=build_env(env, c_locale),
             cwd=cwd,
+            start_new_session=(os.name == "posix"),
         )
     except FileNotFoundError:
         return ProcResult(127, "", f"{args[0] if args else 'command'}: command not found")
@@ -164,34 +165,33 @@ async def run_lines(
         raise
 
 
-def _terminate(process: asyncio.subprocess.Process) -> None:
+def _signal_process(process: asyncio.subprocess.Process, sig: int, fallback: str) -> None:
+    """Signal a child process without ever signalling our own process group."""
     if process.returncode is not None:
         return
-    try:
-        if os.name == "posix":
-            os.killpg(os.getpgid(process.pid), signal.SIGTERM)
-        else:  # pragma: no cover - exercised on Windows builds
-            process.terminate()
-    except (ProcessLookupError, PermissionError, OSError):
+    if os.name == "posix":
         try:
-            process.terminate()
-        except ProcessLookupError:
+            pgid = os.getpgid(process.pid)
+            if pgid != os.getpgrp():
+                os.killpg(pgid, sig)
+                return
+        except (ProcessLookupError, PermissionError, OSError):
             pass
+    try:
+        if fallback == "terminate":
+            process.terminate()
+        else:
+            process.kill()
+    except ProcessLookupError:
+        pass
+
+
+def _terminate(process: asyncio.subprocess.Process) -> None:
+    _signal_process(process, signal.SIGTERM, "terminate")
 
 
 def _kill(process: asyncio.subprocess.Process) -> None:
-    if process.returncode is not None:
-        return
-    try:
-        if os.name == "posix":
-            os.killpg(os.getpgid(process.pid), signal.SIGKILL)
-        else:  # pragma: no cover - exercised on Windows builds
-            process.kill()
-    except (ProcessLookupError, PermissionError, OSError):
-        try:
-            process.kill()
-        except ProcessLookupError:
-            pass
+    _signal_process(process, signal.SIGKILL, "kill")
 
 
 async def _reap(process: asyncio.subprocess.Process) -> None:

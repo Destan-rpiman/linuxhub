@@ -13,7 +13,7 @@ confirm the exact command that will be executed.
 ┌ Search ───────────────────────────────────────────────────────────────────┐
 │ Search packages…  try “firefox”, “image editor”, “neovim”      [ Search ] │
 │ ● pacman  ● AUR  ● flatpak                                                │
-│ ● All  ○ Games  ○ Utilities  ○ WM's  ○ Modelling  ○ Other                 │
+│ ● All  ○ Browsers  ○ Privacy  ○ VPNs  ○ Games  ○ Utilities  ○ WM's  ○ …    │
 │ ┌ Source │ Package │ Version │ Category │ Description ──────────────┐    │
 │ │ pacman │ blender │ 4.3.2-1 │ Modelling│ 3D creation suite …    ✓  │    │
 │ └──────────────────────────────────────────────────────────────────┘ [details]
@@ -31,8 +31,8 @@ confirm the exact command that will be executed.
 - **Details before installing.** Selecting a package shows its version, source
   repository, author / maintainer, upstream home link, package page, AUR votes
   and popularity, sizes, dependencies and the full description.
-- **Categories.** Filters for **Games**, **Utilities**, **WM's** and
-  **Modelling** (plus *Other* for uncategorised packages) sit under the source
+- **Categories.** Filters for **Browsers**, **Privacy**, **VPNs**, **Games**,
+  **Utilities**, **WM's** and **Modelling** (plus *Other* for uncategorised packages) sit under the source
   chips and as a column in the results table. Classification is a transparent
   keyword table over name + description (`src/linuxhub/categories.py`).
 - **Ask first, then run.** Every install, remove and upgrade opens a
@@ -127,7 +127,7 @@ linuxhub --version
 On the Search tab, type at least one character — results arrive automatically
 after a short debounce while the status line shows how many sources have
 answered. Click the source chips to include/exclude managers and the category
-chips (**All · Games · Utilities · WM's · Modelling · Other**) to filter the
+chips (**All · Browsers · Privacy · VPNs · Games · Utilities · WM's · Modelling · Other**) to filter the
 results. Click a row (or press `Enter`) to start the install flow.
 
 ### How an operation runs
@@ -149,8 +149,11 @@ of running.
 
 | Category | Examples detected by the classifier |
 | --- | --- |
+| **Browsers** | firefox, librewolf, chromium, brave, qutebrowser, vivaldi, tor-browser, lynx/w3m, browser extensions |
+| **Privacy** | keepassxc, bitwarden, veracrypt, bleachbit, tor, onionshare, gpg, adblockers, hardened/encrypted tools |
+| **VPNs** | mullvad-vpn, wireguard-tools, tailscale, zerotier, openvpn, openconnect, strongswan, shadowsocks, sing-box, hiddify |
 | **Games** | steam, lutris, supertuxkart, retroarch, emulators, wine/proton, game engines |
-| **Utilities** | terminals, editors, file managers, browsers, system monitors, archives, backup/sync, media players |
+| **Utilities** | terminals, editors, file managers, system monitors, archives, backup/sync, media players |
 | **WM's** | window managers, Wayland compositors, bars, launchers/notification daemons, desktop environments |
 | **Modelling** | blender, freecad, openscad, kicad, mesh/CAD/3D printing tools, renderers, image/vector editors |
 | **Other** | anything that matches no keyword |
@@ -199,7 +202,7 @@ src/linuxhub/
 ├── screens.py      Confirm, sudo password, streaming operation, help modals
 ├── widgets.py      Details panel, source/category chips, rich renderables
 ├── theme.py        colour palette and Textual theme
-├── categories.py   Games / Utilities / WM's / Modelling classifier
+├── categories.py   Browsers / Privacy / VPNs / Games / Utilities / WM's / Modelling classifier
 ├── distro.py       /etc/os-release detection + Windows fallback
 ├── models.py       Package, Update, Command
 ├── proc.py         async subprocess helpers (capture + streaming)
