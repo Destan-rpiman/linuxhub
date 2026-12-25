@@ -95,11 +95,13 @@ linuxhub
 
 ### Windows
 
-The Textual UI and the `winget` backend run on Windows. A `winget` manifest
-template lives in [`packaging/winget/`](packaging/winget) and the release
-workflow builds `linuxhub-windows-x86_64.exe` on `windows-latest`; see
-[Windows and winget](#windows-and-winget) for the install command and how to
-submit the manifest to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs).
+The Textual UI and the `winget` backend run on Windows. Download
+`linuxhub-windows-x86_64.exe` from the
+[Releases](https://github.com/Destan-rpiman/linuxhub/releases/latest) page and
+run it in Windows Terminal (or install it through the winget manifest in
+[`packaging/winget/`](packaging/winget)). See
+[Windows and winget](#windows-and-winget) for details and how to submit the
+manifest to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs).
 
 ## Usage
 
@@ -167,11 +169,11 @@ extend `_KEYWORDS` in `src/linuxhub/categories.py` to tune the classifier.
   search, installed, updates and operations alongside any other source.
 - **Windows executable** — `.github/workflows/release.yml` builds
   `linuxhub-windows-x86_64.exe` with PyInstaller on `windows-latest` for every
-  `v*` tag and attaches it to the GitHub Release.
+  `v*` tag and attaches it (plus the winget manifests) to the GitHub Release.
 - **winget manifest** — `packaging/winget/` contains the three-part manifest
-  for package identifier `Destan-rpiman.LinuxHub` (version, installer, default
-  locale). Once a release with the Windows `.exe` exists, fill in its SHA-256
-  and submit the manifests to `microsoft/winget-pkgs` with:
+  for package identifier `Destan-rpiman.LinuxHub` (version, installer with the
+  released exe's SHA-256, default locale). Install locally from the manifest or
+  submit it to `microsoft/winget-pkgs` with:
 
   ```powershell
   winget validate --manifest packaging\winget
