@@ -97,5 +97,5 @@ jobs:
           generate_release_notes: true
           files: |
             artifacts/linuxhub-linux-x86_64/linuxhub-linux-x86_64
-            artifacts/linuxhub-windows-x86_64/linuxhub-windows-x86_64.exe
-            artifacts/linuxhub-windows-x86_64/*.yaml
+            artifacts/linuxhub-windows-x86_64/dist/linuxhub-windows-x86_64.exe
+            artifacts/linuxhub-windows-x86_64/packaging/winget/*.yaml

@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
 # The Windows .exe is built by .github/workflows/release.yml on windows-latest.
-# Before submitting to microsoft/winget-pkgs, replace InstallerSha256 with the
-# SHA-256 of the linuxhub-windows-x86_64.exe asset attached to the v0.1.1 release.
+# InstallerSha256 is the SHA-256 of the linuxhub-windows-x86_64.exe asset attached
+# to the v0.1.1 release (rebuilt on windows-latest by .github/workflows/release.yml).
 PackageIdentifier: Destan-rpiman.LinuxHub
 PackageVersion: 0.1.1
 InstallerType: portable
@@ -10,7 +10,7 @@ Commands:
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/Destan-rpiman/linuxhub/releases/download/v0.1.1/linuxhub-windows-x86_64.exe
-    InstallerSha256: 0000000000000000000000000000000000000000000000000000000000000000
+    InstallerSha256: 0f1f59300c261e3ae2b8dfe855ce7c4b52e236fb5344ebc4ece628c29c10706a
     PortableCommandAlias: linuxhub
 ManifestType: installer
 ManifestVersion: 1.6.0
