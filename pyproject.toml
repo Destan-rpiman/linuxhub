@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "linuxhub"
-version = "0.1.0"
+version = "0.1.1"
 description = "A beautiful terminal package manager hub for Linux and Windows — search, install, remove and upgrade across pacman, AUR, apt/dpkg, snap, dnf, zypper, flatpak and winget."
 readme = "README.md"
 requires-python = ">=3.10"

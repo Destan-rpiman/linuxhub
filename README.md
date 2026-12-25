@@ -9,7 +9,7 @@ confirm the exact command that will be executed.
 ![LinuxHub demo screenshot](docs/screenshot.svg)
 
 ```
-◆ LinuxHub  v0.1.0                      Arch Linux · pacman  AUR  flatpak
+◆ LinuxHub  v0.1.1                      Arch Linux · pacman  AUR  flatpak
 ┌ Search ───────────────────────────────────────────────────────────────────┐
 │ Search packages…  try “firefox”, “image editor”, “neovim”      [ Search ] │
 │ ● pacman  ● AUR  ● flatpak                                                │
